@@ -1,0 +1,56 @@
+table Population
+	lineageTag: e497cdb9-ec72-49dc-9453-df0fb8b6e264
+
+	column City
+		dataType: string
+		lineageTag: 94381c94-8f57-4b80-bb9e-ad0be8db1a54
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 81e6b075-6a73-4851-8406-522e9dffc109
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column ' Population'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bfd664b-981e-472b-87e6-507ff39c29e7
+		summarizeBy: sum
+		sourceColumn: " Population"
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Population = m
+		mode: import
+		source =
+				let
+				    Джерело = Csv.Document(File.Contents("C:\Users\andri\OneDrive\Desktop\preparing-data-for-analysis\data\Population.txt"),[Delimiter="|", Columns=2, Encoding=1251, QuoteStyle=QuoteStyle.None]),
+				    #"Змінений тип" = Table.TransformColumnTypes(Джерело,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Заголовки з підвищеним рівнем" = Table.PromoteHeaders(#"Змінений тип", [PromoteAllScalars=true]),
+				    #"Змінений тип1" = Table.TransformColumnTypes(#"Заголовки з підвищеним рівнем",{{"City (Country)               ", type text}, {" Population", type text}}),
+				    #"Відфільтровані рядки" = Table.SelectRows(#"Змінений тип1", each [#"City (Country)               "] <> null and [#"City (Country)               "] <> ""),
+				    #"Відфільтровані рядки1" = Table.SelectRows(#"Відфільтровані рядки", each [#" Population"] <> null and [#" Population"] <> ""),
+				    #"Перейменовані стовпці" = Table.RenameColumns(#"Відфільтровані рядки1",{{"City (Country)               ", "City (Country)"}}),
+				    #"Поділ стовпця за роздільником" = Table.SplitColumn(#"Перейменовані стовпці", "City (Country)", Splitter.SplitTextByDelimiter(" (", QuoteStyle.Csv), {"City (Country).1", "City (Country).2"}),
+				    #"Змінений тип2" = Table.TransformColumnTypes(#"Поділ стовпця за роздільником",{{"City (Country).1", type text}, {"City (Country).2", type text}}),
+				    #"Перейменовані стовпці1" = Table.RenameColumns(#"Змінений тип2",{{"City (Country).1", "City"}, {"City (Country).2", "Country"}}),
+				    #"Замінене значення" = Table.ReplaceValue(#"Перейменовані стовпці1","!","",Replacer.ReplaceText,{"City"}),
+				    #"Замінене значення1" = Table.ReplaceValue(#"Замінене значення","@","",Replacer.ReplaceText,{"City"}),
+				    #"Замінене значення2" = Table.ReplaceValue(#"Замінене значення1",")","",Replacer.ReplaceText,{"Country"}),
+				    #"Усі слова з великих букв" = Table.TransformColumns(#"Замінене значення2",{{"Country", Text.Proper, type text}}),
+				    #"Обітнутий текст" = Table.TransformColumns(#"Усі слова з великих букв",{{"Country", Text.Trim, type text}, {"City", Text.Trim, type text}}),
+				    #"Обітнутий текст1" = Table.TransformColumns(#"Обітнутий текст",{{"City", Text.Trim, type text}}),
+				    #"Змінений тип із локалізацією" = Table.TransformColumnTypes(#"Обітнутий текст1", {{" Population", Int64.Type}}, "en-US")
+				in
+				    #"Змінений тип із локалізацією"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

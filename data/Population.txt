@@ -1,0 +1,26 @@
+City (Country)               | Population
+------------------------------------------
+Berlin! (GERMANY)            | 3,432,987
+Hamburg@ (Germany)           | 1,758,345
+Munich (GERMANY)             | 1,398,756
+Cologne (Germany)            | 1,085,678
+Frankfurt (Germany)          | 750,342
+
+Paris@ (France)              | 2,987,432
+Marseille (France)           | 1,542,678
+Lyon! (France)               | 950,123
+Toulouse (France)            | 890,876
+Nice (France)                | 670,453
+
+                             |
+Rome (ITALY)                 | 3,021,789
+Milan (Italy)                | 1,352,987
+Naples! (Italy)              | 1,125,678
+Turin (Italy)                | 870,987
+Palermo (Italy)              | 680,342
+
+Madrid (Spain)               | 3,150,876
+Barcelona (SPAIN)            | 1,674,987
+Valencia (Spain)             | 935,654
+Seville (Spain)              | 798,321
+Zaragoza@ (Spain)            | 643,765
