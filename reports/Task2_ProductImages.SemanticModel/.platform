@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Task2_ProductImages"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "909ec168-d25c-4f4c-b951-e793fe253968"
+  }
+}

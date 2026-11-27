@@ -1,0 +1,42 @@
+table ProductImages
+	lineageTag: 910b0901-932b-4651-9b0c-41c5dd43a60a
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 05072d82-4c66-4176-a138-be7d8789a152
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 78f9df5d-680b-4ae9-b8a0-730f2e623238
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImgPath
+		dataType: string
+		lineageTag: af59fed2-ca82-4399-adc3-ce6c74d81b25
+		summarizeBy: none
+		sourceColumn: ImgPath
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductImages = m
+		mode: import
+		source =
+				let
+				    Джерело = Csv.Document(Web.Contents("https://raw.githubusercontent.com/MishaKlymenko/imgSource/main/table/ProductImages.csv"),[Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"Заголовки з підвищеним рівнем" = Table.PromoteHeaders(Джерело, [PromoteAllScalars=true]),
+				    #"Змінений тип" = Table.TransformColumnTypes(#"Заголовки з підвищеним рівнем",{{"ProductID", Int64.Type}, {"ProductName", type text}, {"ImgPath", type text}})
+				in
+				    #"Змінений тип"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+
