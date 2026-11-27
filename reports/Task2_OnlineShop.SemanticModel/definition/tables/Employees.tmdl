@@ -1,0 +1,164 @@
+table Employees
+	lineageTag: e45b50f8-8c70-4a38-8716-f7985f64accf
+
+	column LastName
+		dataType: string
+		lineageTag: 52cd8b83-8fc8-4153-a529-520721b49fc1
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 6887550a-74d9-47bc-824b-ada174ef7aeb
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 58acfd89-5705-4a04-88e4-fedbd37e607c
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column TitleOfCourtesy
+		dataType: string
+		lineageTag: d4d810e8-24f3-4916-b388-ade4a3b3238d
+		summarizeBy: none
+		sourceColumn: TitleOfCourtesy
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d0c11e71-f318-4cbc-9198-b09ed176591e
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: 8ca28476-9c95-441a-822f-a7329d47c657
+			defaultHierarchy: LocalDateTable_b1388b65-d118-4179-a1dd-b7553ce4ddad.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HireDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dae10f14-9708-4e9f-9ff3-a096306d6242
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		variation Variation
+			isDefault
+			relationship: 0da5142a-36ef-4453-9475-a5012ed22928
+			defaultHierarchy: LocalDateTable_f0f44f82-62b3-4030-8c5b-879de5737ac1.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Address
+		dataType: string
+		lineageTag: b437c295-82a4-4b82-ad47-6239d3c67600
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 1ac37e87-e29e-4eb8-9dd0-5f941c0ec966
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 58dd848f-b736-4497-b4d7-5d4ffe96607d
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCode
+		dataType: string
+		lineageTag: ee5d22b4-5978-48f0-92c6-2cbcc4efac56
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 7ffeb274-1abe-4b11-b7e3-5f925fc5f375
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomePhone
+		dataType: string
+		lineageTag: af9d1f1e-10fd-46ce-8832-cb2435cd5f51
+		summarizeBy: none
+		sourceColumn: HomePhone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Extension
+		dataType: string
+		lineageTag: 082498e8-a05a-477d-9684-2292f679bf95
+		summarizeBy: none
+		sourceColumn: Extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 3888e2e1-2d22-4890-b499-5f855ac14101
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReportsTo
+		dataType: int64
+		formatString: 0
+		lineageTag: dbe6e8b9-bf93-470e-a10d-cc01142a738a
+		summarizeBy: sum
+		sourceColumn: ReportsTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PhotoPath
+		dataType: string
+		lineageTag: efdc2f39-be90-4198-8cc0-ba6487a48d65
+		summarizeBy: none
+		sourceColumn: PhotoPath
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Employees = m
+		mode: import
+		source =
+				let
+				    Джерело = Sql.Databases("softserve-academy.database.windows.net"),
+				    OnlineShop = Джерело{[Name="OnlineShop"]}[Data],
+				    dbo_Employees = OnlineShop{[Schema="dbo",Item="Employees"]}[Data],
+				    #"Видалені стовпці" = Table.RemoveColumns(dbo_Employees,{"EmployeeID", "EmployeeTerritories", "Employees(EmployeeID)", "Employees(ReportsTo)", "Orders", "Photo"}),
+				    #"Змінений тип" = Table.TransformColumnTypes(#"Видалені стовпці",{{"BirthDate", type date}, {"HireDate", type date}})
+				in
+				    #"Змінений тип"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

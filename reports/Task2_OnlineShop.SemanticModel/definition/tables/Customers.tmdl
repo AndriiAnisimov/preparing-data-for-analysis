@@ -1,0 +1,107 @@
+table Customers
+	lineageTag: b96055f6-4d21-4ff0-9f92-d44c37a399dd
+
+	column CustomerID
+		dataType: string
+		lineageTag: f84bf335-de17-405e-a462-a8325de3b0d5
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CompanyName
+		dataType: string
+		lineageTag: 2e3b6a94-ce3f-4f52-aea3-45c7de0a0b9f
+		summarizeBy: none
+		sourceColumn: CompanyName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactName
+		dataType: string
+		lineageTag: 82f24a92-cf33-4320-b400-28d82199cfa6
+		summarizeBy: none
+		sourceColumn: ContactName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContactTitle
+		dataType: string
+		lineageTag: d9a53b27-f876-4acb-bee9-c34fadd6a549
+		summarizeBy: none
+		sourceColumn: ContactTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 92aab99f-1760-42a9-8ff0-82aee5a176d4
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: d328e909-e644-414e-823f-b1ebc5a17995
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 39fc1ad1-333e-41b1-bdc2-16c16e2f5998
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostalCode
+		dataType: string
+		lineageTag: 55e22787-cbe0-4ebf-b2de-9352bb1b7f85
+		summarizeBy: none
+		sourceColumn: PostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: d9a4bcea-f9cd-40d5-999c-ec76edaf0ed9
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Phone
+		dataType: string
+		lineageTag: 42f2d8e6-6c17-4fb0-9b98-0b5b714219a7
+		summarizeBy: none
+		sourceColumn: Phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fax
+		dataType: string
+		lineageTag: 277d82f4-ca19-42b7-958b-d2a665a0839a
+		summarizeBy: none
+		sourceColumn: Fax
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Джерело = Sql.Databases("softserve-academy.database.windows.net"),
+				    OnlineShop = Джерело{[Name="OnlineShop"]}[Data],
+				    dbo_Customers = OnlineShop{[Schema="dbo",Item="Customers"]}[Data],
+				    #"Видалені стовпці" = Table.RemoveColumns(dbo_Customers,{"Orders", "CustomerCustomerDemo"}),
+				    #"Обітнутий текст" = Table.TransformColumns(#"Видалені стовпці",{{"CompanyName", Text.Trim, type text}, {"ContactName", Text.Trim, type text}, {"Address", Text.Trim, type text}, {"City", Text.Trim, type text}})
+				in
+				    #"Обітнутий текст"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

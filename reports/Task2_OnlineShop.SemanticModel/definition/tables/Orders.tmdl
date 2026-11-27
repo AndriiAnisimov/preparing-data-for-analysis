@@ -1,0 +1,160 @@
+table Orders
+	lineageTag: d6b8a286-90df-42e8-822d-9cb324c4a1ce
+
+	column OrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: 12dbc83c-61dc-4b8d-ab52-86195c25c049
+		summarizeBy: count
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: ffaa6272-eabb-48b0-beae-c534cfa2bdcd
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cb5e8c6-30a8-4e90-8c2c-be58578f8bec
+		summarizeBy: count
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a0b124ed-e6ad-48fb-a32a-49d15ebf6b3d
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 7a7dbac3-385f-488e-b0cf-2cb8ab960674
+			defaultHierarchy: LocalDateTable_5e68b39a-f6e8-42f4-9a7a-ddf9646d6935.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RequiredDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 89fde083-c26a-4df9-882f-dcf2f1844098
+		summarizeBy: none
+		sourceColumn: RequiredDate
+
+		variation Variation
+			isDefault
+			relationship: 57b3e919-89de-466c-8ef8-ed7e22eb7789
+			defaultHierarchy: LocalDateTable_12d07fb4-3b84-4b94-9a68-ec756cdf5ac0.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShippedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7a3f3835-31e4-4cd9-8d8b-0cc4e87c3e7f
+		summarizeBy: none
+		sourceColumn: ShippedDate
+
+		variation Variation
+			isDefault
+			relationship: ce2db279-3166-4286-a89c-09b91c62c5c8
+			defaultHierarchy: LocalDateTable_9e441939-4d91-4cc0-a770-d0a50e6ac341.'Ієрархія дат'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipVia
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d96373b-45ad-4a29-8ad5-659b5680432f
+		summarizeBy: sum
+		sourceColumn: ShipVia
+
+		annotation SummarizationSetBy = Automatic
+
+	column Freight
+		dataType: double
+		lineageTag: 22c540de-4f96-4270-b67b-a8e353e27cf3
+		summarizeBy: sum
+		sourceColumn: Freight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ShipName
+		dataType: string
+		lineageTag: 443d89dd-11e7-416d-accd-77e9b95f386c
+		summarizeBy: none
+		sourceColumn: ShipName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipAddress
+		dataType: string
+		lineageTag: d6d8758e-362e-40a2-8e46-146f5acfba17
+		summarizeBy: none
+		sourceColumn: ShipAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipCity
+		dataType: string
+		lineageTag: 6ea3daac-5594-4598-816b-edd85af1a86d
+		summarizeBy: none
+		sourceColumn: ShipCity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipRegion
+		dataType: string
+		lineageTag: 433bd290-9dec-4b84-b6db-03698b289747
+		summarizeBy: none
+		sourceColumn: ShipRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipPostalCode
+		dataType: string
+		lineageTag: 2dbdb8f9-5d7c-4809-ae60-877730840625
+		summarizeBy: none
+		sourceColumn: ShipPostalCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipCountry
+		dataType: string
+		lineageTag: 02a0cca9-19d2-4ce8-8bdd-45e6fcb50aa7
+		summarizeBy: none
+		sourceColumn: ShipCountry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source =
+				let
+				    Джерело = Sql.Databases("softserve-academy.database.windows.net"),
+				    OnlineShop = Джерело{[Name="OnlineShop"]}[Data],
+				    dbo_Orders = OnlineShop{[Schema="dbo",Item="Orders"]}[Data],
+				    #"Видалені стовпці" = Table.RemoveColumns(dbo_Orders,{"Customers", "Employees", "Order Details", "Shippers"}),
+				    #"Змінений тип" = Table.TransformColumnTypes(#"Видалені стовпці",{{"OrderDate", type date}, {"RequiredDate", type date}, {"ShippedDate", type date}, {"Freight", type number}})
+				in
+				    #"Змінений тип"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

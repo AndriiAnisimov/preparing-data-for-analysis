@@ -1,0 +1,57 @@
+table 'Order Details'
+	lineageTag: 02718f1e-b126-415a-82a4-8882a5296c7c
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: b5e9ad0c-6ed4-4b04-bcd4-77c24223a6c4
+		summarizeBy: count
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: b336c802-0f88-4a78-9611-cfe68acc1a1f
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ecdfff4-77ba-42d6-8b24-99f37ec04bea
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount
+		dataType: double
+		lineageTag: 550645b6-4677-443f-9eaf-a3b8c87c1f0b
+		summarizeBy: sum
+		sourceColumn: Discount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Order Details' = m
+		mode: import
+		source =
+				let
+				    Джерело = Sql.Databases("softserve-academy.database.windows.net"),
+				    OnlineShop = Джерело{[Name="OnlineShop"]}[Data],
+				    #"dbo_Order Details" = OnlineShop{[Schema="dbo",Item="Order Details"]}[Data],
+				    #"Видалені стовпці" = Table.RemoveColumns(#"dbo_Order Details",{"OrderID", "Orders", "Products"}),
+				    #"Змінений тип" = Table.TransformColumnTypes(#"Видалені стовпці",{{"Quantity", Int64.Type}, {"UnitPrice", type number}})
+				in
+				    #"Змінений тип"
+
+	annotation PBI_NavigationStepName = Навігація
+
+	annotation PBI_ResultType = Table
+

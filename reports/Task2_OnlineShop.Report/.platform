@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Task2_OnlineShop"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "53a580f0-2b5e-4880-873c-faef34a0099d"
+  }
+}

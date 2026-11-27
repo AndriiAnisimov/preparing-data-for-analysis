@@ -1,0 +1,29 @@
+model Model
+	culture: uk-UA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: uk-UA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Employees","Customers","Orders","Products","Order Details"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Employees
+ref table DateTableTemplate_e60d042c-95d9-41e6-add7-2415277db297
+ref table LocalDateTable_b1388b65-d118-4179-a1dd-b7553ce4ddad
+ref table LocalDateTable_f0f44f82-62b3-4030-8c5b-879de5737ac1
+ref table Customers
+ref table Orders
+ref table LocalDateTable_5e68b39a-f6e8-42f4-9a7a-ddf9646d6935
+ref table LocalDateTable_12d07fb4-3b84-4b94-9a68-ec756cdf5ac0
+ref table LocalDateTable_9e441939-4d91-4cc0-a770-d0a50e6ac341
+ref table Products
+ref table 'Order Details'
+
+ref cultureInfo uk-UA
+

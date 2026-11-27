@@ -1,0 +1,31 @@
+relationship 8ca28476-9c95-441a-822f-a7329d47c657
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Employees.BirthDate
+	toColumn: LocalDateTable_b1388b65-d118-4179-a1dd-b7553ce4ddad.Date
+
+relationship 0da5142a-36ef-4453-9475-a5012ed22928
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Employees.HireDate
+	toColumn: LocalDateTable_f0f44f82-62b3-4030-8c5b-879de5737ac1.Date
+
+relationship 7a7dbac3-385f-488e-b0cf-2cb8ab960674
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.OrderDate
+	toColumn: LocalDateTable_5e68b39a-f6e8-42f4-9a7a-ddf9646d6935.Date
+
+relationship 57b3e919-89de-466c-8ef8-ed7e22eb7789
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.RequiredDate
+	toColumn: LocalDateTable_12d07fb4-3b84-4b94-9a68-ec756cdf5ac0.Date
+
+relationship ce2db279-3166-4286-a89c-09b91c62c5c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.ShippedDate
+	toColumn: LocalDateTable_9e441939-4d91-4cc0-a770-d0a50e6ac341.Date
+
+relationship b1ac5a24-88e0-4268-927e-85d0480e9bed
+	fromColumn: Orders.CustomerID
+	toColumn: Customers.CustomerID
+
+	annotation PBI_IsFromSource = FS
+
